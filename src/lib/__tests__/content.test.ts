@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildActivityFeed, buildMetrics } from "../content";
-import type { GalgameRecord, Post, Project } from "../types";
+import { buildActivityFeed } from "../content";
+import type { Post, Project } from "../types";
 
 const projects: Project[] = [
   {
@@ -24,40 +24,9 @@ const posts: Post[] = [
   }
 ];
 
-const galgames: GalgameRecord[] = [
-  {
-    slug: "game",
-    bangumiSubjectId: 1,
-    title: "Game",
-    status: "completed",
-    startDate: "2026-01-01",
-    finishDate: "2026-02-01",
-    playHours: 30,
-    personalRating: 9,
-    tags: ["Drama"],
-    platform: "PC",
-    note: "Note",
-    updatedAt: "2026-04-28"
-  }
-];
-
 describe("content helpers", () => {
-  it("builds homepage metrics", () => {
-    expect(buildMetrics({ projects, posts, galgames })).toEqual({
-      projects: 1,
-      posts: 1,
-      galgames: 1,
-      completedGalgames: 1,
-      playHours: 30
-    });
-  });
-
   it("builds recent activity feed", () => {
-    expect(buildActivityFeed({ projects, posts, galgames }).map((item) => item.label)).toEqual([
-      "Game",
-      "Post",
-      "Project"
-    ]);
+    expect(buildActivityFeed({ projects, posts }).map((item) => item.label)).toEqual(["Post", "Project"]);
   });
 
   it("limits recent activity feed to six entries", () => {
@@ -73,18 +42,11 @@ describe("content helpers", () => {
       };
     });
 
-    expect(buildActivityFeed({ projects: [], posts: manyPosts, galgames: [] })).toHaveLength(6);
+    expect(buildActivityFeed({ projects: [], posts: manyPosts })).toHaveLength(6);
   });
 
   it("builds feed item type, href, label, and date", () => {
-    expect(buildActivityFeed({ projects, posts, galgames })).toEqual([
-      {
-        id: "galgame-game",
-        type: "galgame",
-        label: "Game",
-        href: "/library/game",
-        date: "2026-04-28"
-      },
+    expect(buildActivityFeed({ projects, posts })).toEqual([
       {
         id: "post-post",
         type: "post",

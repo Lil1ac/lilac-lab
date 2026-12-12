@@ -73,7 +73,7 @@ export function ProfileEditor({ initialProfile }: { initialProfile: ProfileConte
         </label>
         <label className="block md:col-span-2">
           <span className="text-sm text-slate-300">Status</span>
-          <input className="mt-2 w-full rounded-md border border-cyan-200/15 bg-slate-950/60 px-3 py-2 text-cyan-50" value={profile.status} onChange={(event) => setProfile({ ...profile, status: event.target.value })} />
+          <textarea rows={4} className="mt-2 w-full rounded-md border border-cyan-200/15 bg-slate-950/60 px-3 py-2 text-cyan-50" value={profile.status} onChange={(event) => setProfile({ ...profile, status: event.target.value })} />
         </label>
         <label className="block">
           <span className="text-sm text-slate-300">Location</span>

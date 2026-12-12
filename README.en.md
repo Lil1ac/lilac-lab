@@ -1,67 +1,32 @@
-# lilac-lab
+# Lilac Lab
 
-[中文](README.md)
+[Website](https://lilac-lab.vercel.app/) · [Projects](https://lilac-lab.vercel.app/projects) · [Notes](https://lilac-lab.vercel.app/blog) · [Résumé](https://lilac-lab.vercel.app/about) · [中文](README.md)
 
-A dark sci-fi dashboard-style personal homepage with a cyberpunk terminal aesthetic. Displays profile, projects, blog posts, and a Galgame library.
+A developer portfolio covering Java backend systems and AI agents. Project write-ups link to engineering notes and evaluation results. The site includes light and dark themes and a printable public résumé.
 
-## Tech Stack
+## Selected projects
 
-- **Framework:** Next.js 15 (App Router)
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS 3.4
-- **Animation:** Framer Motion
-- **Icons:** Lucide React
-- **Testing:** Vitest + Testing Library
+- [Kazami](https://lilac-lab.vercel.app/projects/kazami) works on GitHub issues in isolated Git worktrees and tests proposed patches against the original code.
+- [Agent workflow training platform](https://lilac-lab.vercel.app/projects/workflow-lab) supports visual workflow editing, live node output and automatic grading. The case study compares grading times under staggered and simultaneous submissions.
+- [Interview Workbench](https://lilac-lab.vercel.app/projects/interview-workbench) links each application to a résumé version and interview history, with page numbers and timestamps for study material.
 
-## Pages
+## Development
 
-| Route | Description |
-| --- | --- |
-| `/` | Dashboard: profile console, signal metrics, activity feed, library snapshot |
-| `/projects` | Project portfolio |
-| `/blog` | Blog listing |
-| `/library` | Galgame library with filters |
-| `/library/[slug]` | Individual Galgame detail |
-| `/about` | About |
-| `/admin` | Content admin panel |
-
-## Getting Started
-
-```bash
-npm install     # Install dependencies
-npm run dev     # Start dev server at http://localhost:3000
+```sh
+npm ci
+npm run dev
 ```
 
-## Available Scripts
+Open [localhost:3000](http://localhost:3000). Public pages use local JSON, illustrations and fonts. They work without GitHub credentials.
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start dev server |
-| `npm run build` | Production build |
-| `npm run start` | Start production server |
-| `npm run lint` | Run ESLint |
-| `npm test` | Run tests |
+## Routes
 
-## Content Management
+- `/` highlights projects, experiments, engineering notes and technical skills.
+- `/projects` filters the full project list. Entries with a case study open at `/projects/[slug]`.
+- `/blog` lists notes. Entries with body text open at `/blog/[slug]`.
+- `/about` contains the printable public résumé.
+- `/admin` manages content. Saving writes a GitHub commit when configured.
 
-Content is stored as static JSON in `content/`. Edit directly or use the admin panel at `/admin`. See [docs/content-guide.md](docs/content-guide.md).
+## Maintenance
 
-## Project Structure
-
-```
-src/
-  app/          # App Router pages & API routes
-  components/   # React components (home, library, site, admin)
-  data/         # JSON data access layer
-  lib/          # Business logic, types, API clients
-content/        # Static JSON files
-docs/           # Design specs & plans
-```
-
-## Deployment
-
-Deployed on Vercel at [lilac-lab.vercel.app](https://lilac-lab.vercel.app).
-
-```bash
-npx vercel --prod
-```
+Use `npm run lint`, `npm test` and `npm run build` for verification, then `npm start` to preview. See the [content guide](docs/content-guide.md), [deployment checklist](docs/deployment.md) and [illustration prompts](docs/artwork.md).

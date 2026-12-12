@@ -1,100 +1,72 @@
 import Link from "next/link";
 import { PageShell } from "@/components/site/PageShell";
-import { galgames } from "@/data/galgames";
 import { posts } from "@/data/posts";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { skills } from "@/data/skills";
-import { nowItems, workbenchItems } from "@/data/siteContent";
+import { availability, education } from "@/data/siteContent";
 
 const modules = [
   {
-    title: "Profile",
+    title: "个人资料",
     file: "content/profile.json",
     href: "/admin/profile",
-    preview: "/about",
-    count: profile.links.length + profile.directions.length,
-    description: "Name, hero copy, current status, direction labels and public links."
+    preview: "/",
+    summary: `${profile.links.length} 个公开链接`,
+    description: "昵称、站点名称、首页介绍、技术方向与公开链接。"
   },
   {
-    title: "Projects",
+    title: "项目",
     file: "content/projects.json",
     href: "/admin/projects",
     preview: "/projects",
-    count: projects.length,
-    description: "Project index used by Selected Works and the Projects page."
+    summary: `${projects.length} 个项目`,
+    description: "设置首页精选项目，编辑分类、封面、项目详情和评测结果。"
   },
   {
-    title: "Posts",
+    title: "笔记",
     file: "content/posts.json",
     href: "/admin/posts",
     preview: "/blog",
-    count: posts.length,
-    description: "Writing index used by Dev Log and the Blog page."
+    summary: `${posts.length} 篇笔记`,
+    description: "编辑笔记标题、摘要、正文、标签和发布日期。"
   },
   {
-    title: "Skills",
+    title: "技术栈",
     file: "content/skills.json",
     href: "/admin/skills",
     preview: "/about",
-    count: skills.length,
-    description: "Tech stack atlas shown on the homepage and About page."
-  },
-  {
-    title: "Site Copy",
-    file: "content/site.json",
-    href: "/admin",
-    preview: "/",
-    count: nowItems.length + workbenchItems.length,
-    description: "Now items, system map copy and content maintenance rules. Read-only for now."
-  },
-  {
-    title: "Gal Tracker",
-    file: "content/galgames.json",
-    href: "/admin",
-    preview: "/library",
-    count: galgames.length,
-    description: "Reserved for future import from gal-tracker. Not manually edited here yet."
+    summary: `${skills.length} 个分组`,
+    description: "整理首页与简历共用的技能分组、实践说明和常用工具。"
   }
 ];
 
 export default function AdminPage() {
   return (
-    <PageShell title="Admin" description="Content control panel. Pick a content type, edit the visible fields, save to GitHub, then preview the public page.">
-      <section className="grid gap-4 lg:grid-cols-3">
-        {modules.map((module, index) => (
-          <div key={module.file} className="border border-cyan-100/12 p-5">
-            <div className="flex items-start justify-between gap-4">
-              <span className="font-mono text-sm text-cyan-200/45">0{index + 1}</span>
-              <span className="text-2xl font-semibold text-cyan-50">{module.count}</span>
+    <PageShell title="内容管理" description="保存会直接提交到配置的 GitHub 分支。重新部署或同步到本地后，才能看到更新。">
+      <section className="grid gap-4 md:grid-cols-2" aria-label="可编辑内容">
+        {modules.map((module) => (
+          <article key={module.file} className="panel rounded-lg p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-xl font-semibold text-cyan-50">{module.title}</h2>
+              <span className="text-sm text-slate-300">{module.summary}</span>
             </div>
-            <h2 className="mt-8 text-2xl font-semibold text-cyan-50">{module.title}</h2>
-            <p className="mt-3 min-h-16 text-sm leading-6 text-slate-300">{module.description}</p>
-            <code className="mt-5 block break-all border-t border-cyan-100/10 pt-4 text-xs text-cyan-200/70">
-              {module.file}
-            </code>
-            <div className="mt-5 flex gap-3">
-              <Link href={module.href} className="bg-cyan-100 px-4 py-2 text-sm text-slate-950">
-                Edit
+            <p className="mt-3 text-sm leading-6 text-slate-300">{module.description}</p>
+            <code className="mt-4 block break-all text-xs text-cyan-200/80">{module.file}</code>
+            <div className="mt-6 flex gap-3">
+              <Link href={module.href} className="rounded-md bg-cyan-100 px-4 py-2 text-sm text-slate-950">
+                编辑{module.title}
               </Link>
-              <Link href={module.preview} className="border border-cyan-100/20 px-4 py-2 text-sm text-cyan-100">
-                Preview
+              <Link href={module.preview} className="rounded-md border border-cyan-100/20 px-4 py-2 text-sm text-cyan-100">
+                查看页面<span className="sr-only">（{module.title}）</span>
               </Link>
             </div>
-          </div>
+          </article>
         ))}
       </section>
-
-      <section className="lab-section border-b-0">
-        <div className="section-kicker">Publishing Flow</div>
-        <div className="grid gap-4 md:grid-cols-4">
-          {["Edit in Admin", "Save to GitHub", "Pull locally or deploy", "Preview public page"].map((step, index) => (
-            <div key={step} className="border-t border-cyan-100/12 pt-4">
-              <span className="font-mono text-sm text-cyan-200/45">0{index + 1}</span>
-              <p className="mt-3 text-lg font-semibold text-cyan-50">{step}</p>
-            </div>
-          ))}
-        </div>
+      <section className="mt-8 text-sm leading-7 text-slate-300">
+        <h2 className="mb-2 text-lg font-semibold text-cyan-50">其他站点内容</h2>
+        <p>求职状态{availability && `（${availability}）`}、简历摘要和 {education.length} 段教育经历请在 <code>content/site.json</code> 中修改。首页的对照实验放在 <code>content/experiments.json</code> 里。</p>
       </section>
     </PageShell>
   );

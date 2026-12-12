@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Post } from "@/lib/types";
+import { projects } from "@/data/projects";
 import { AdminPassword } from "./AdminPassword";
 import { saveContent } from "./adminApi";
 
@@ -40,7 +41,11 @@ export function PostsEditor({ initialPosts }: { initialPosts: Post[] }) {
       await saveContent({
         password,
         file: "content/posts.json",
-        data: posts,
+        // 编辑时保留空行和末尾换行，提交时再清理空段落。
+        data: posts.map((post) => ({
+          ...post,
+          body: post.body?.map((paragraph) => paragraph.trim()).filter(Boolean)
+        })),
         message: "content: update posts"
       });
       setStatus("Saved to GitHub. Pull the branch locally to sync this JSON file.");
@@ -52,7 +57,7 @@ export function PostsEditor({ initialPosts }: { initialPosts: Post[] }) {
   return (
     <section className="space-y-4">
       {posts.map((post, index) => (
-        <div key={`${post.slug}-${index}`} className="panel rounded-lg p-5">
+        <div key={index} className="panel rounded-lg p-5">
           <div className="grid gap-4 md:grid-cols-2">
             <label className="block">
               <span className="text-sm text-slate-300">Title</span>
@@ -63,8 +68,25 @@ export function PostsEditor({ initialPosts }: { initialPosts: Post[] }) {
               <input className="mt-2 w-full rounded-md border border-cyan-200/15 bg-slate-950/60 px-3 py-2 text-cyan-50" value={post.slug} onChange={(event) => updatePost(index, { ...post, slug: event.target.value })} />
             </label>
             <label className="block md:col-span-2">
-              <span className="text-sm text-slate-300">Excerpt</span>
+              <span className="text-sm text-slate-300">相关项目</span>
+              <select className="mt-2 w-full rounded-md border border-cyan-200/15 bg-slate-950 px-3 py-2 text-cyan-50"
+                value={post.projectSlug ?? ""}
+                onChange={(event) => updatePost(index, { ...post, projectSlug: event.target.value || undefined })}>
+                <option value="">不关联项目</option>
+                {projects.map((project) => <option key={project.slug} value={project.slug}>{project.title}</option>)}
+              </select>
+            </label>
+            <label className="block md:col-span-2">
+              <span className="text-sm text-slate-300">摘要</span>
               <textarea className="mt-2 min-h-24 w-full rounded-md border border-cyan-200/15 bg-slate-950/60 px-3 py-2 text-cyan-50" value={post.excerpt} onChange={(event) => updatePost(index, { ...post, excerpt: event.target.value })} />
+            </label>
+            <label className="block md:col-span-2">
+              <span className="text-sm text-slate-300">正文（每行一段，留空仅展示摘要）</span>
+              <textarea
+                className="mt-2 min-h-56 w-full rounded-md border border-cyan-200/15 bg-slate-950/60 px-3 py-2 leading-7 text-cyan-50"
+                value={post.body?.join("\n") ?? ""}
+                onChange={(event) => updatePost(index, { ...post, body: event.target.value.split("\n") })}
+              />
             </label>
             <label className="block">
               <span className="text-sm text-slate-300">Published At</span>

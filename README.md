@@ -1,67 +1,39 @@
-# lilac-lab
+# Lilac Lab
 
-[English](README.en.md)
+[在线主页](https://lilac-lab.vercel.app/) · [项目](https://lilac-lab.vercel.app/projects) · [技术笔记](https://lilac-lab.vercel.app/blog) · [简历](https://lilac-lab.vercel.app/about) · [English](README.en.md)
 
-深色科幻数据面板风格的个人主页，赛博朋克终端美学。展示个人信息、项目作品、博客内容和 Galgame 资料库。
+Lilac 的技术主页，展示 Java 后端与 AI Agent 项目、对照实验和工程笔记。项目与笔记可以相互跳转。支持浅色与深色模式、手机浏览和简历打印。
 
-## 技术栈
+## 代表项目
 
-- **框架:** Next.js 15 (App Router)
-- **语言:** TypeScript
-- **样式:** Tailwind CSS 3.4
-- **动画:** Framer Motion
-- **图标:** Lucide React
-- **测试:** Vitest + Testing Library
+- [Kazami](https://lilac-lab.vercel.app/projects/kazami) 在独立的 Git 工作树中修复 GitHub Issue，通过同一组用例对照基准版本和候选补丁。
+- [Agent 工作流实训平台](https://lilac-lab.vercel.app/projects/workflow-lab) 支持工作流编排、节点试运行和自动评分。案例对比了集中提交与分批提交时的评测耗时。
+- [面试工作台](https://lilac-lab.vercel.app/projects/interview-workbench) 将岗位、简历版本和面试记录关联，保留复习资料的页码和视频时间点。
+
+## 本地运行
+
+```sh
+npm ci
+npm run dev
+```
+
+访问 [localhost:3000](http://localhost:3000)。内容与字体随站点一起构建，浏览公开页面无需配置 GitHub。
 
 ## 页面
 
-| 路由 | 说明 |
+| 路径 | 用途 |
 | --- | --- |
-| `/` | 首页仪表盘：个人控制台、指标面板、动态信息流、资料库快照 |
-| `/projects` | 项目作品集 |
-| `/blog` | 博客文章列表 |
-| `/library` | Galgame 资料库（支持筛选） |
-| `/library/[slug]` | 单部 Galgame 详情页 |
-| `/about` | 关于我 |
-| `/admin` | 后台管理面板 |
+| `/` | 个人简介、代表项目、实验记录、技术笔记和技术栈 |
+| `/projects` | 按分类筛选全部项目 |
+| `/projects/[slug]` | 项目案例、测试条件与相关笔记 |
+| `/blog` 和 `/blog/[slug]` | 笔记列表与正文 |
+| `/about` | 教育、项目经历、技术栈和可打印的公开简历 |
+| `/admin` | 内容编辑器，配置后可提交到 GitHub |
 
-## 快速开始
+## 维护
 
-```bash
-npm install     # 安装依赖
-npm run dev     # 启动开发服务器，访问 http://localhost:3000
-```
-
-## 命令
-
-| 命令 | 说明 |
-| --- | --- |
-| `npm run dev` | 启动开发服务器 |
-| `npm run build` | 生产构建 |
-| `npm run start` | 启动生产服务器 |
-| `npm run lint` | 代码检查 |
-| `npm test` | 运行测试 |
-
-## 内容管理
-
-内容以静态 JSON 文件存储在 `content/` 目录，可直接编辑或使用后台面板 `/admin` 修改。详见 [docs/content-guide.md](docs/content-guide.md)。
-
-## 项目结构
-
-```
-src/
-  app/          # 页面路由与 API
-  components/   # React 组件 (home, library, site, admin)
-  data/         # JSON 数据访问层
-  lib/          # 业务逻辑、类型定义、外部 API
-content/        # 静态 JSON 文件
-docs/           # 设计文档与实施计划
-```
-
-## 部署
-
-已部署在 Vercel：[lilac-lab.vercel.app](https://lilac-lab.vercel.app)
-
-```bash
-npx vercel --prod
-```
+- 项目使用 Next.js App Router、TypeScript、Tailwind CSS、Geist 和 Lucide。
+- [内容维护](docs/content-guide.md) 说明了 JSON 字段、项目及笔记关联和后台配置。
+- [部署与验收](docs/deployment.md) 说明了 GitHub 提交、Vercel 生产部署和正式域名检查。
+- [插画与提示词](docs/artwork.md) 记录了资源路径与原始提示词。
+- 运行 `npm run lint`、`npm test` 和 `npm run build` 进行检查，使用 `npm start` 预览构建。

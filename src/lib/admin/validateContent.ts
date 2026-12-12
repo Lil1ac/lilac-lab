@@ -28,16 +28,25 @@ function validateProfile(data: unknown) {
 function validateProjects(data: unknown) {
   return (
     Array.isArray(data) &&
+    new Set(data.map((item) => item?.slug)).size === data.length &&
     data.every(
       (item) =>
         isRecord(item) &&
         typeof item.slug === "string" &&
+        /^[a-zA-Z0-9_-]+$/.test(item.slug) &&
         typeof item.title === "string" &&
         typeof item.description === "string" &&
         isStringArray(item.tags) &&
         typeof item.featured === "boolean" &&
         typeof item.updatedAt === "string" &&
-        typeof item.href === "string"
+        typeof item.href === "string" &&
+        (item.category === undefined || typeof item.category === "string") &&
+        (item.cover === undefined || item.cover === "" ||
+          (typeof item.cover === "string" && /^\/art\/[\w-]+\.(webp|png|jpe?g)$/.test(item.cover))) &&
+        (item.result === undefined || typeof item.result === "string") &&
+        (item.details === undefined || isStringArray(item.details)) &&
+        (item.href ? /^(https?:\/\/|\/(?!\/))/.test(item.href) :
+          Array.isArray(item.details) && item.details.some((line) => line.trim()))
     )
   );
 }
@@ -45,14 +54,18 @@ function validateProjects(data: unknown) {
 function validatePosts(data: unknown) {
   return (
     Array.isArray(data) &&
+    new Set(data.map((item) => item?.slug)).size === data.length &&
     data.every(
       (item) =>
         isRecord(item) &&
         typeof item.slug === "string" &&
+        /^[a-zA-Z0-9_-]+$/.test(item.slug) &&
+        (item.projectSlug === undefined || typeof item.projectSlug === "string") &&
         typeof item.title === "string" &&
         typeof item.excerpt === "string" &&
         typeof item.publishedAt === "string" &&
-        isStringArray(item.tags)
+        isStringArray(item.tags) &&
+        (item.body === undefined || isStringArray(item.body))
     )
   );
 }
@@ -87,8 +100,12 @@ export function validateContentPayload(file: string, data: unknown) {
     return validateSkills(data);
   }
 
-  if (file === "content/site.json" || file === "content/galgames.json") {
-    return typeof data === "object" && data !== null;
+  if (file === "content/site.json") {
+    return isRecord(data) && typeof data.availability === "string" && typeof data.bio === "string" &&
+      Array.isArray(data.education) && data.education.every((item) =>
+        isRecord(item) && typeof item.school === "string" && typeof item.period === "string" &&
+        typeof item.degree === "string" && typeof item.extra === "string"
+      );
   }
 
   return false;

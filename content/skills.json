@@ -1,27 +1,44 @@
 [
   {
-    "group": "Frontend",
-    "focus": "界面工程 / 交互体验",
-    "items": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"]
+    "group": "Java 后端",
+    "focus": "实训平台通过 Spring Boot 对接 Dify，用 SSE 推送工作流各节点的执行结果，通过 RabbitMQ 异步投递成绩通知。",
+    "items": [
+      "Java 17",
+      "Spring Boot",
+      "Spring Cloud Gateway",
+      "MyBatis-Plus",
+      "RabbitMQ"
+    ]
   },
   {
-    "group": "Backend",
-    "focus": "数据接口 / 内容工作流",
-    "items": ["Node.js", "API Routes", "GitHub API", "JSON Content", "Auth Flow"]
+    "group": "数据库与缓存",
+    "focus": "通过 PostgreSQL 执行计划定位分页查询瓶颈。排行榜使用 Redis 有序集合存储分数，通过 Lua 脚本校验成绩版本。",
+    "items": [
+      "PostgreSQL",
+      "MySQL",
+      "Redis",
+      "Lua"
+    ]
   },
   {
-    "group": "Tooling",
-    "focus": "工程质量 / 自动化",
-    "items": ["Git", "GitHub PR", "Vitest", "ESLint", "Vercel Ready"]
+    "group": "AI Agent",
+    "focus": "Kazami 通过 Python 异步调度代码检索、文件修改和测试工具，使用 SQLite FTS5 检索跨会话的项目记录。",
+    "items": [
+      "Python",
+      "asyncio",
+      "Function Calling",
+      "SQLite FTS5",
+      "Dify"
+    ]
   },
   {
-    "group": "Personal Systems",
-    "focus": "长期记录 / 本地优先",
-    "items": ["Gal Tracker", "Content Admin", "Dev Logs", "Library Archive"]
-  },
-  {
-    "group": "Creative Coding",
-    "focus": "视觉实验 / 动效",
-    "items": ["Canvas Idea", "Motion Design", "Data Visual", "Interactive UI"]
+    "group": "测试与评测",
+    "focus": "使用 Git 工作树隔离候选补丁，在 Docker 中对照测试原始版本和修改版本。接口压测分别覆盖集中提交和分批提交。",
+    "items": [
+      "Git Worktree",
+      "Docker",
+      "Maven",
+      "JMeter"
+    ]
   }
 ]

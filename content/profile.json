@@ -1,28 +1,16 @@
 {
   "name": "Lilac",
   "handle": "Lilac Lab",
-  "status": "Java后端与Agent应用工程师，关注微服务架构、LLM应用和AI系统工程化落地。",
-  "location": "Shanghai / Remote",
+  "status": "华东师范大学大数据技术与工程硕士在读，预计 2029 年毕业。\n主要项目包括编程智能体 Kazami 和工作流实训平台，涉及代码检索、自动化测试和并发任务调度。",
+  "location": "上海",
   "directions": [
-    "Java后端",
-    "微服务架构",
-    "Agent应用",
-    "RAG知识库",
-    "工作流编排",
-    "AI工程化"
+    "Java 后端开发",
+    "AI Agent"
   ],
   "links": [
     {
       "label": "GitHub",
       "href": "https://github.com/Lil1ac"
-    },
-    {
-      "label": "Projects",
-      "href": "/projects"
-    },
-    {
-      "label": "Blog",
-      "href": "/blog"
     }
   ]
 }

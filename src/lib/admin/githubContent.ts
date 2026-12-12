@@ -7,7 +7,7 @@ const allowedFiles = new Set([
   "content/projects.json",
   "content/posts.json",
   "content/site.json",
-  "content/galgames.json"
+  "content/skills.json"
 ]);
 
 function encodeBase64(content: string) {

@@ -14,6 +14,8 @@ const config = [
   {
     ignores: [
       ".next/**",
+      ".worktrees/**",
+      "output/playwright/**",
       "build/**",
       "dist/**",
       "next-env.d.ts",

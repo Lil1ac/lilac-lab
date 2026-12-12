@@ -1,11 +1,11 @@
 import { ProfileEditor } from "@/components/admin/ProfileEditor";
-import { PageShell } from "@/components/site/PageShell";
+import { EditorPage } from "../EditorPage";
 import { profile } from "@/data/profile";
 
 export default function AdminProfilePage() {
   return (
-    <PageShell title="Edit Profile" description="维护主页首屏、About 页面和站点导航中使用的个人资料。">
+    <EditorPage title="编辑个人资料" description="维护主页首屏、简历和站点导航中的公开资料。">
       <ProfileEditor initialProfile={profile} />
-    </PageShell>
+    </EditorPage>
   );
 }

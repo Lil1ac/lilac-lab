@@ -30,3 +30,7 @@ Thumbs.db
 # local git worktrees
 .worktrees/
 .vercel
+
+# Local browser verification
+output/playwright/
+.playwright-cli/

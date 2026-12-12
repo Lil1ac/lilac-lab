@@ -1,60 +1,18 @@
 {
-  "nowItems": [
+  "availability": "寻求实习机会",
+  "education": [
     {
-      "label": "Current Build",
-      "title": "Lilac Lab",
-      "description": "把个人主页整理成长期维护的项目入口、记录索引和工具工作台。",
-      "href": "/projects"
+      "school": "华东师范大学",
+      "period": "2026.09 – 2029.06",
+      "degree": "大数据技术与工程 · 硕士在读",
+      "extra": "推免入学"
     },
     {
-      "label": "Active Tool",
-      "title": "Gal Tracker",
-      "description": "本地 Galgame 记录工具开发中，未来由它向主页输出公开展示数据。",
-      "href": "/projects"
-    },
-    {
-      "label": "Writing Queue",
-      "title": "开发记录与设计复盘",
-      "description": "先用文章索引记录方向，后续再升级为站内 MDX 博客详情。",
-      "href": "/blog"
+      "school": "东华大学",
+      "period": "2022.09 – 2026.06",
+      "degree": "计算机科学与技术 · 本科",
+      "extra": "GPA 3.97/5（前 8%），校一等奖学金、校优秀学生、上海市优秀毕业生"
     }
   ],
-  "workbenchItems": [
-    {
-      "title": "Projects",
-      "description": "展示正在维护或值得长期记录的项目。",
-      "file": "content/projects.json",
-      "action": "新增项目索引"
-    },
-    {
-      "title": "Posts",
-      "description": "整理文章、复盘、想法和外部链接。",
-      "file": "content/posts.json",
-      "action": "新增文章索引"
-    },
-    {
-      "title": "Profile",
-      "description": "维护个人身份、方向、链接和当前状态。",
-      "file": "content/profile.json",
-      "action": "更新个人信息"
-    },
-    {
-      "title": "Tech Stack",
-      "description": "维护首页展示的技术栈和能力谱系。",
-      "file": "content/skills.json",
-      "action": "更新技术栈"
-    },
-    {
-      "title": "Gal Tracker",
-      "description": "等待本地工具稳定后接入公开 Galgame 记录。",
-      "file": "content/galgames.json",
-      "action": "未来导入记录"
-    }
-  ],
-  "contentPrinciples": [
-    "项目优先写真实状态，不用完成度包装未完成项目。",
-    "博客先做索引，等文章数量稳定后再升级 MDX 详情页。",
-    "Galgame 数据以 gal-tracker 为主源，主页只展示公开字段。",
-    "每次新增内容后运行 lint、test、build，确认页面仍可上线。"
-  ]
+  "bio": "华东师范大学 2029 届硕士研究生，求职方向为 Java 后端或 AI Agent 开发。每周可到岗 5 天，连续实习 6 个月。"
 }

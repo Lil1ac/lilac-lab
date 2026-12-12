@@ -1,12 +1,5 @@
 const nextConfig = {
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "lain.bgm.tv"
-      }
-    ]
-  }
+  devIndicators: false
 };
 
 export default nextConfig;

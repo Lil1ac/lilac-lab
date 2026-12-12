@@ -13,6 +13,7 @@
   "dependencies": {
     "@next/mdx": "^15.3.0",
     "framer-motion": "^12.0.0",
+    "geist": "^1.10.0",
     "lucide-react": "^0.468.0",
     "next": "^15.3.0",
     "react": "^19.0.0",

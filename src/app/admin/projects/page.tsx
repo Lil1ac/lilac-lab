@@ -1,11 +1,11 @@
 import { ProjectsEditor } from "@/components/admin/ProjectsEditor";
-import { PageShell } from "@/components/site/PageShell";
+import { EditorPage } from "../EditorPage";
 import { projects } from "@/data/projects";
 
 export default function AdminProjectsPage() {
   return (
-    <PageShell title="Edit Projects" description="新增、删除或修改项目索引，并保存到 GitHub 的 content/projects.json。">
+    <EditorPage title="编辑项目" description="展开项目修改内容。有正文的项目会自动生成站内详情页，只有简介的项目直接跳转到公开链接。">
       <ProjectsEditor initialProjects={projects} />
-    </PageShell>
+    </EditorPage>
   );
 }
